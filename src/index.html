@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e12">
+<title>UMBRA · Sector 07</title>
+<style>/*css*/</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 44 36"><path fill="currentColor" stroke="none" d="M0 35 17 1h10L10 35zm18 0 11-22 5 10-6 12zm14 0 4-8 4 8z"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="audible" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="muted" d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="reloadIcon" viewBox="0 0 24 24"><path d="M19 6a9 9 0 1 0 2 8M20 2v6h-6"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M3 7h11m4 0h3M3 17h4m4 0h10"/><circle cx="16" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
+<symbol id="keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="bullet" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3 8 6v12H2V6zm-3 17h6v2H2zM13 3l3 3v12h-6V6zm-3 17h6v2h-6zM21 3l3 3v12h-6V6zm-3 17h6v2h-6z"/></symbol>
+</defs></svg>
+<canvas id="scene" aria-label="3D arena"></canvas>
+<div id="shade"></div>
+<div id="damage"></div>
+<section id="hud" hidden>
+ <div id="tags"></div>
+ <div id="score" class="hudblock"><label>SCORE</label><b id="scoreN">000000</b><span id="streak"></span></div>
+ <div id="wave" class="hudblock"><div><i></i><i></i><i></i></div><strong>WAVE <span id="waveN">01</span><em> / 03</em></strong><label id="leftN"></label></div>
+ <button class="icon" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16"/></svg></button>
+ <div id="alert"></div>
+ <div id="cross"><span></span><span></span><span></span><span></span><u></u></div>
+ <div id="hit"><i></i><i></i><i></i><i></i></div>
+ <div id="notify"></div><div id="bonus"></div>
+ <div id="reloadbar"><label>RELOADING</label><div><i></i></div></div>
+ <div id="health" class="hudblock"><div><svg viewBox="0 0 20 20"><path stroke-width="6" d="M0 10h20M10 0v20"/></svg><b id="hpN">100</b></div><div id="hpbar"><div></div></div></div>
+ <div id="mag" class="hudblock"><label>V28 &nbsp; / &nbsp; AUTO</label><div><b id="ammo">28</b><em> / 28</em><svg><use href="#bullet"/></svg></div></div>
+ <div id="touch">
+   <div id="walk"><div></div></div>
+   <button id="aim" aria-label="Toggle aim"><svg><use href="#target"/></svg></button>
+   <button id="reload" aria-label="Reload"><svg><use href="#reloadIcon"/></svg></button>
+   <button id="fire" aria-label="Shoot"><svg viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="m6 21 13-13 8-2-2 8-13 13zm-3 3 2-2 6 6-2 2z"/></svg></button>
+ </div>
+</section>
+<section id="menu" hidden>
+ <header><div class="brand"><svg><use href="#logo"/></svg><span>SECTOR &nbsp;07</span></div></header>
+ <div class="stack">
+  <div class="mode"><i></i>ARENA SURVIVAL</div>
+  <h1 aria-label="UMBRA">
+   <svg viewBox="0 0 541 114" role="img" aria-label="Umbra" style="stroke:none;fill:currentColor">
+    <g transform="translate(17 2) skewX(-8)">
+     <path d="M0 0h29v82h34V0h29v92l-18 18H18L0 92z"/>
+     <path d="M104 110V0h33l24 47 23-47h33v110h-28V46l-28 56-29-56v64z"/>
+     <path fill-rule="evenodd" d="M229 0h77l16 16v28l-11 10 12 11v29l-16 16h-78zm28 24v19h36V24zm0 42v20h37V66z"/>
+     <path fill-rule="evenodd" d="M335 0h77l16 16v43l-17 16 21 35h-34l-21-37h-13v37h-29zm29 25v24h35V25z"/>
+     <path d="M429 110 465 0h36l25 77h-31l-12-46-23 79z"/><path fill="#ff631b" d="M498 86h31l8 24h-32z"/>
+    </g>
+   </svg>
+  </h1>
+  <p>Survive three waves of attack drones.</p>
+  <button class="cta" id="start">DEPLOY<svg><use href="#arrow"/></svg></button>
+  <div class="smalls"><button id="help"><svg><use href="#keys"/></svg>Controls</button><button id="settings"><svg><use href="#gear"/></svg>Settings</button></div>
+ </div>
+ <footer><span>PERSONAL BEST</span><strong id="best">000000</strong></footer>
+</section>
+<div id="tools" hidden>
+ <button class="icon" id="soundBtn" aria-label="Toggle sound"><svg><use href="#sound"/></svg></button>
+ <button class="icon" id="fullBtn" aria-label="Toggle fullscreen"><svg><use href="#full"/></svg></button>
+</div>
+<div id="backdrop" hidden>
+ <article>
+ <button class="icon" id="closeBtn" aria-label="Back"><svg><use href="#close"/></svg></button>
+ <div class="brand"><svg><use href="#logo"/></svg>UMBRA</div>
+ <h2 id="heading"></h2>
+ <div id="controlsPane" hidden>
+   <div class="rows desktop">
+    <div>Move <kbd>W A S D</kbd></div><div>Sprint <kbd>SHIFT</kbd></div>
+    <div>Look <kbd>MOUSE</kbd></div><div>Fire <kbd>LEFT CLICK</kbd></div><div>Aim <kbd>RIGHT CLICK</kbd></div>
+    <div>Reload <kbd>R</kbd></div><div>Pause <kbd>ESC / P</kbd></div>
+   </div>
+   <div class="rows mobile"><div>Move <kbd>LEFT STICK</kbd></div><div>Look <kbd>DRAG RIGHT SIDE</kbd></div><div>Fire &amp; track <kbd>HOLD + DRAG FIRE</kbd></div><div>Aim <kbd>TAP CROSSHAIR</kbd></div><div>Reload <kbd>TAP CIRCLE ARROW</kbd></div></div>
+   <p class="tip desktop">Without mouse capture, drag to turn or use arrow keys. Space also fires.</p>
+   <p class="tip">Dodge red bolts. Chain kills within 3 seconds for bonus points. Each new wave restores 30 health and refills your magazine.</p>
+ </div>
+ <div id="settingsPane" hidden>
+  <div class="rows">
+   <div>Look sensitivity <span><input id="sense" type="range" min="30" max="200" step="5"><output id="sensN"></output></span></div>
+   <div>Volume <span><input id="volume" type="range" min="0" max="100"><output id="volN"></output></span></div>
+   <div>Graphics<select id="quality"><option value="auto">Auto</option><option value="high">High</option><option value="mid">Balanced</option><option value="low">Performance</option></select></div>
+   <div>Camera sway<input id="motion" type="checkbox"></div>
+   <div>Show FPS<input id="fpsToggle" type="checkbox"></div>
+  </div>
+  <p class="tip">Auto adjusts resolution and reflections to keep play smooth.</p>
+ </div>
+ <div id="summary" hidden><div id="results"></div><button class="cta" id="resume"></button><div class="smalls"><button id="tune"><svg><use href="#gear"/></svg>Settings</button><button id="exit">Main menu</button></div></div>
+ </article>
+</div>
+<div id="fps" hidden></div>
+<div id="load"><div class="brand"><svg><use href="#logo"/></svg>UMBRA</div><span id="status">INITIALIZING SECTOR 07</span></div>
+<script>/*js*/</script>
+</body></html>
