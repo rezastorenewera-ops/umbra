@@ -67,4 +67,4 @@ The models and procedural artwork are original to this project. The build embeds
 
 ## License
 
-Original UMBRA source code is licensed under the [MIT License](LICENSE), copyright (c) 2026 Reza. Third-party dependencies retain their original licenses; their notices are included in the standalone build.
+Original UMBRA source code is licensed under the [MIT License](LICENSE), copyright (c) 2026 UMBRA contributors. Third-party dependencies retain their original licenses; their notices are included in the standalone build.
